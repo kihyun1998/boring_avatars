@@ -1,11 +1,11 @@
-// Renders the GitHub milestone descriptions from CLAUDE.md's release table.
+// Renders the GitHub milestone descriptions from AGENTS.md's release table.
 //
 //   node tool/milestones/sync.mjs           # show what would change
 //   node tool/milestones/sync.mjs --apply   # write it
 //
-// **Why this exists.** The release-to-version mapping has one home: CLAUDE.md,
+// **Why this exists.** The release-to-version mapping has one home: AGENTS.md,
 // principle 3. A milestone description needs the version list in it — "see
-// CLAUDE.md" is useless to someone browsing GitHub — so the fact is in two
+// AGENTS.md" is useless to someone browsing GitHub — so the fact is in two
 // places whether we like it or not. Generating one from the other is what stops
 // them drifting: the mapping is derived, and re-running this is the correction.
 //
@@ -13,7 +13,7 @@
 // product judgement rather than a fact about versions — what ships in it, why a
 // version was excluded. Those are authored, and they live in NOTES below rather
 // than in the milestone, so this tool can rewrite a description without
-// destroying them. One home each: the mapping in CLAUDE.md, the note here.
+// destroying them. One home each: the mapping in AGENTS.md, the note here.
 //
 // A TOOL, not a gate. `flutter test` is hermetic and never reaches the network.
 import { execFileSync } from 'node:child_process';
@@ -40,7 +40,7 @@ const NOTES = {
 
 /** The rows of principle 3's table: release, selector, covered versions. */
 function readReleaseTable() {
-  const md = readFileSync('CLAUDE.md', 'utf8');
+  const md = readFileSync('AGENTS.md', 'utf8');
   const rows = [];
   for (const line of md.split('\n')) {
     const m = /^\s*\|\s*`(\d+\.\d+\.\d+)`\s*\|\s*`(\w+)`\s*\|\s*([^|]+?)\s*\|/.exec(line);
@@ -48,7 +48,7 @@ function readReleaseTable() {
   }
   if (rows.length === 0) {
     throw new Error(
-      'CLAUDE.md 에서 릴리스 표를 찾지 못했습니다. ' +
+      'AGENTS.md 에서 릴리스 표를 찾지 못했습니다. ' +
         '표 형식이 바뀌었다면 이 파서도 함께 고쳐야 합니다.',
     );
   }
@@ -63,7 +63,7 @@ function describe({ release, selector, versions }) {
   }
   return (
     `상류 ${covered} 지원 (선택자 \`${selector}\`). ${note} ` +
-    `— 버전 목록은 CLAUDE.md 원칙 3 에서 생성됨 (tool/milestones/sync.mjs)`
+    `— 버전 목록은 AGENTS.md 원칙 3 에서 생성됨 (tool/milestones/sync.mjs)`
   );
 }
 
@@ -87,7 +87,7 @@ const table = readReleaseTable();
 
 let changed = 0;
 for (const row of table) {
-  // `describe` first, so a release added to CLAUDE.md without a note here
+  // `describe` first, so a release added to AGENTS.md without a note here
   // fails loudly. Checking the milestone first would skip past it — and a new
   // release is exactly the case where the milestone does not exist yet, so the
   // check that matters would never run.
@@ -121,7 +121,7 @@ for (const row of table) {
 for (const m of milestones) {
   if (!table.some((r) => r.release === m.title)) {
     console.log(
-      `\n  ${m.title}  CLAUDE.md 의 표에 없는 마일스톤입니다 — ` +
+      `\n  ${m.title}  AGENTS.md 의 표에 없는 마일스톤입니다 — ` +
         '계획에서 빠진 것인지 확인하세요',
     );
     changed++;

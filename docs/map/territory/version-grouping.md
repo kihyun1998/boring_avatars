@@ -3,7 +3,7 @@
 ## What it is
 `tool/versions/` installs every in-scope npm release of `boring-avatars` side
 by side and groups them by **what a caller actually gets** — the criterion the
-release plan rests on (`CLAUDE.md`, principle 3). It is the re-runnable
+release plan rests on (`AGENTS.md`, principle 3). It is the re-runnable
 evidence for "these versions produce the same thing", and so for the number of
 selectors and releases. A tool, not a gate. It also owns `ext-hook.mjs`, the
 Node loader hook every harness uses to import upstream's 2.0.x ESM build.
@@ -92,7 +92,7 @@ the script's closing line says so.
 
 ## Known holes / open
 - `group.mjs` prints group membership and asks the reader to check it against
-  `CLAUDE.md`'s table ("결과가 CLAUDE.md 원칙 3 의 표와 맞는지 확인하세요") — it
+  `AGENTS.md`'s table ("결과가 AGENTS.md 원칙 3 의 표와 맞는지 확인하세요") — it
   asserts nothing; a drift would be read, not caught.
 - Four names, one palette: coarser than the parity corpus (20 × 5). The
   per-selector `groupProof` is the full-corpus measurement.

@@ -6,7 +6,7 @@
 /// variant relies on becomes a square, and it has no `<filter>` at all, so
 /// `marble` loses its blur. Delegating to `Canvas` would make the output depend
 /// on Skia-vs-Impeller, GPU, platform and Flutter version, which is the whole
-/// reason the rasterizer exists (`CLAUDE.md`, invariant 4).
+/// reason the rasterizer exists (`AGENTS.md`, invariant 4).
 ///
 /// **It reaches the core by sibling `src/` import, not through the barrel** —
 /// `buildAvatarScene` is deliberately unexported and `rasterizeScene` is not
@@ -656,7 +656,7 @@ class _BoringAvatarState extends State<BoringAvatar> {
 /// screenshot cannot tell a snapped origin from an unsnapped one, and a test
 /// that only looked at pixels left this function's central claim un-killable.
 /// Leaning on that rounding would also be exactly the Skia-versus-Impeller
-/// dependence `CLAUDE.md` refuses; doing the rounding here is what makes the
+/// dependence `AGENTS.md` refuses; doing the rounding here is what makes the
 /// placement the package's own rather than the backend's.
 @visibleForTesting
 Rect snappedAvatarRect({
@@ -755,7 +755,7 @@ bool avatarLandsOnePixelPerPixel({
 /// **Why this exists rather than a [RawImage].** This package rasterises at
 /// `(size * dpr).round()` physical pixels and hands the buffer over with
 /// [FilterQuality.none], because any sampling at all would be Skia's and
-/// `CLAUDE.md`'s invariant 4 refuses it. That is only honest while the buffer
+/// `AGENTS.md`'s invariant 4 refuses it. That is only honest while the buffer
 /// and the rectangle it is painted into are the same number of device pixels,
 /// and a `RawImage` sized in *logical* units cannot promise that: `size * dpr`
 /// is fractional at every ratio that is not a whole number, and layout is free

@@ -2,22 +2,22 @@
 
 ## What it is
 `tool/milestones/sync.mjs` renders the GitHub milestone descriptions for
-`kihyun1998/boring_avatars` from `CLAUDE.md`'s principle-3 release table. A
-milestone description must carry the version list itself ("see CLAUDE.md" is
+`kihyun1998/boring_avatars` from `AGENTS.md`'s principle-3 release table. A
+milestone description must carry the version list itself ("see AGENTS.md" is
 useless to someone browsing GitHub), so the mapping lives in two surfaces; this
 tool derives one from the other. **Run it whenever that table changes.** Dry
 run by default; `--apply` writes. A tool, not a gate.
 
 ## Governing decisions
-**None.** It mirrors `CLAUDE.md` principle 3, the single home of the mapping.
+**None.** It mirrors `AGENTS.md` principle 3, the single home of the mapping.
 
 ## Design model
 - **Derived vs authored, one home each.** The version list is parsed from
-  `CLAUDE.md` (`readReleaseTable`, a regex over `| \`x.y.z\` | \`selector\` |
+  `AGENTS.md` (`readReleaseTable`, a regex over `| \`x.y.z\` | \`selector\` |
   versions |` rows; throws if none match). The per-release sentence — what
   ships, why `1.11.0` is excluded — is a product judgement kept in `NOTES` in
   the script, so regenerating never destroys it. Description format:
-  `상류 <versions> 지원 (선택자 \`<sel>\`). <note> — 버전 목록은 CLAUDE.md 원칙 3
+  `상류 <versions> 지원 (선택자 \`<sel>\`). <note> — 버전 목록은 AGENTS.md 원칙 3
   에서 생성됨 (tool/milestones/sync.mjs)`.
 - **Three kinds of drift reported**, each verified to fire (attributed): a
   version list that no longer matches; a milestone with no row in the table;
@@ -31,7 +31,7 @@ run by default; `--apply` writes. A tool, not a gate.
 - **`NOTES` is not derived, so nothing checks it.** The `0.1.0` note said
   "widget and pixel output are the next release" until after publish, although
   the maintainer had widened `0.1.0` on 2026-08-10 (comment in `NOTES`).
-- **Input bounds:** `CLAUDE.md` and the GitHub milestones API (`--paginate`).
+- **Input bounds:** `AGENTS.md` and the GitHub milestones API (`--paginate`).
 
 ## Code
 - `tool/milestones/sync.mjs` — `REPO`, `NOTES`, `readReleaseTable`,
@@ -48,12 +48,12 @@ run by default; `--apply` writes. A tool, not a gate.
 
 ## Blast radius
 - [release-and-publishing](release-and-publishing.md) — a new release row in
-  `CLAUDE.md` owes a `NOTES` entry and a run; a reformatted table breaks
+  `AGENTS.md` owes a `NOTES` entry and a run; a reformatted table breaks
   `readReleaseTable`.
 - [version-selectors](version-selectors.md) — a new selector is a new row here.
 
 ## Known holes / open
-- Patch releases (`0.3.1`–`0.3.3`) have no row in `CLAUDE.md`'s table and so no
+- Patch releases (`0.3.1`–`0.3.3`) have no row in `AGENTS.md`'s table and so no
   milestone; the tool has no notion of a release that is not a state.
 - The `0.3.0` milestone is open two months after `0.3.0` published.
 - `NOTES` can drift from what shipped with nothing to catch it.

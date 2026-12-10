@@ -12,7 +12,7 @@ Everything heavier — [parity-harness](parity-harness.md),
 is a tool, run deliberately; `flutter test` reads only what they committed.
 
 ## Governing decisions
-**None.** No ADR. House conventions recorded in `CLAUDE.md` (Environment) and
+**None.** No ADR. House conventions recorded in `AGENTS.md` (Environment) and
 theflow Step 7; the `bare` skill holds the "run every gate bare, never move a
 threshold" rule this repo applies.
 
@@ -153,6 +153,6 @@ sanctioned `git checkout --`, on generated files whose content is identical.
 - `pana` is unavailable on Windows sessions.
 - Cross-platform byte identity of `flutter test` output has not been recorded as
   a paired measurement (see the invariant above).
-- `CLAUDE.md`'s Environment section still says "Windows machine … Flutter
+- `AGENTS.md`'s Environment section still says "Windows machine … Flutter
   3.41.9, Node v26.4.0" — a single-machine statement this note's measurement
   contradicts.

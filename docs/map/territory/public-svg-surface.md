@@ -23,7 +23,7 @@ Layer 2 scene ([scene-model](scene-model.md)), Layer 3 raster — and the
 **policy** is injected, never assumed: the palette (`colors`), the upstream
 `version` selector, `square`, the display size, widget layout and decoration,
 caching policy, and whether the caller wants pixels or an SVG string
-(`CLAUDE.md`, "The palette is the caller's").
+(`AGENTS.md`, "The palette is the caller's").
 
 **The consumer seam is in-repo** (`lib/src/widget/`) plus real pub.dev
 dependents. The in-repo consumer reaches the core through **sibling `src/`
@@ -42,7 +42,7 @@ a later argument that a default is friendlier does **not** reopen it.
 **What they were shown**, and why the question existed: two artifacts required
 opposite things. `version.dart`'s shipped doc-comment said the newest release
 is *"what you get unless you ask for an older one"* — promising a default of
-`latest` — while `CLAUDE.md`'s freeze invariant exists because changing a
+`latest` — while `AGENTS.md`'s freeze invariant exists because changing a
 selector's output "silently rewrites the profile picture of every user of every
 app that depends on this package". A `latest` default makes the *effective*
 selector move on upgrade, which is that failure by another route.

@@ -8,10 +8,10 @@ Dart's: remainder sign, a zero divisor's `NaN`, `ToInt32` narrowing,
 of Layer 1 (data): [upstream-utilities](upstream-utilities.md) and every
 variant builder compute through it, and [scene-model](scene-model.md) formats
 every numeric attribute through `jsNum` at emit time. Part of the sacred surface
-(`lib/src/js/`, `CLAUDE.md` "Layer 1 is frozen on publish").
+(`lib/src/js/`, `AGENTS.md` "Layer 1 is frozen on publish").
 
 ## Governing decisions
-No ADR governs this. What governs it is `CLAUDE.md`'s first principle — the
+No ADR governs this. What governs it is `AGENTS.md`'s first principle — the
 reference is the specification — applied to the language rather than to the
 library: a primitive here is correct when it gives the value JavaScript gives,
 however un-Dart-like. The working rule that came with it (maintainer's routing

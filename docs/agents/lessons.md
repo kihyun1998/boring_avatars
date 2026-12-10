@@ -707,7 +707,7 @@ fixed, the origin fraction was absorbed by the backend, so no screenshot this
 suite can take distinguishes "we snapped" from "Skia rounded". The tempting
 reading — the snap is dead code, delete it — is wrong for a reason that is
 written down: leaning on a backend's rounding is exactly the
-Skia-versus-Impeller dependence `CLAUDE.md`'s invariant 4 refuses, and the
+Skia-versus-Impeller dependence `AGENTS.md`'s invariant 4 refuses, and the
 package would then be making a claim it does not control.
 
 So the claim moved to where it is *made* rather than where it is drawn: the

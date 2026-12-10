@@ -11,7 +11,7 @@ the Color 4 conversion maths, how each of the three properties answers each
 state, how a translucent palette colour composes with shape coverage, the
 straight-alpha gradient interpolation, and the Chrome measurement harness
 `tool/colour4/` that the Color 4 and system-colour tables were taken with. The
-palette itself is the caller's (`CLAUDE.md`, boundary rule); this territory is
+palette itself is the caller's (`AGENTS.md`, boundary rule); this territory is
 what the raster path does with whatever string arrives. The SVG emitter passes
 the same strings through untouched and a browser reads them — that path is
 [svg-emission](svg-emission.md)'s, not this one.

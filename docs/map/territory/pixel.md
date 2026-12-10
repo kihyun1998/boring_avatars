@@ -15,7 +15,7 @@ makes `pixel` the entire content of release `0.3.0` / selector `v1_10_1`.
 
 Adjacent:
 
-- `CLAUDE.md`'s release table is where the "one release per output state"
+- `AGENTS.md`'s release table is where the "one release per output state"
   rule puts `pixel`'s colour index as the one thing `v1_10_1` changes. That
   table is identity, not a decision about this file
   ([version-selectors](version-selectors.md),

@@ -1,5 +1,5 @@
 // Groups upstream releases by **what a caller actually gets**, which is the
-// criterion the release plan rests on (CLAUDE.md, principle 3).
+// criterion the release plan rests on (AGENTS.md, principle 3).
 //
 //   cd tool/versions && npm install && npm run group
 //
@@ -103,5 +103,5 @@ for (let i = 1; i < drawn.length; i++) {
   console.log(`  ${a} → ${b}:  ${differing.length ? differing.join(', ') : '(그림 차이 없음)'}`);
 }
 
-console.log('\n결과가 CLAUDE.md 원칙 3 의 표와 맞는지 확인하세요.');
+console.log('\n결과가 AGENTS.md 원칙 3 의 표와 맞는지 확인하세요.');
 console.log('1.11.0 이 혼자 떨어져 나오는 것이 정상입니다 — props 를 <svg> 속성으로 흘립니다.');
