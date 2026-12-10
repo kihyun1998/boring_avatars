@@ -158,6 +158,14 @@ list.** The archive cannot be un-published.
 - **The score**: `curl -s https://pub.dev/api/packages/boring_avatars/score`
   (`0/0` with only `is:recent` means "not yet scored", not "scored zero").
 - Milestones mirror `AGENTS.md`'s table: [milestones-sync](milestones-sync.md).
+- **Publishing is a tag push, approved in GitHub.** Pushing a `v<version>` tag
+  runs `.github/workflows/publish.yml`, which waits for approval in the GitHub
+  environment `pub.dev` and then runs `flutter pub publish --force` with the
+  OIDC token `dart-lang/setup-dart` fetches, on Flutter stable. pub.dev accepts
+  the upload only because its admin page names this repository, the tag pattern
+  `v{{version}}` and that environment, and only when `pubspec.yaml`'s `version`
+  equals the tag's (dart.dev "Automated publishing", read 2026-12-10). The tag
+  push asks for a publish; approving the run is the publish.
 
 ### Dependency watch — Dependabot (#120)
 `.github/dependabot.yml` watches **pub only**, monthly, labelled
@@ -219,6 +227,7 @@ consumers. Not a standing answer — re-derive.
 - `CHANGELOG.md` — one `## <version>` heading per release
 - `.pubignore`
 - `.github/dependabot.yml` — pub-only update watch
+- `.github/workflows/publish.yml`
 - `test/release_metadata_test.dart` — groups `'the published version is one
   fact, not two'`, `'README names every upstream release this package claims'`
 - `lib/src/version.dart` — `BoringAvatarsVersion.upstreamVersions`, `latest`
