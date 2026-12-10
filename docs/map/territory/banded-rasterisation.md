@@ -42,7 +42,7 @@ reverse.
     derivation, not a re-vote. A general web-worker path was rejected outright
     (not deferred): Flutter web has no isolate equivalent, so it means
     compiling the rasteriser a second time — two copies of the geometry, the
-    divergence seed `CLAUDE.md` names.
+    divergence seed `AGENTS.md` names.
   - *What it costs (stated before starting):* a rasteriser restructure;
     `marble`'s Gaussian is whole-image and does not band without overlap; the
     `Float64` layer must stay alive across yields, so peak memory lasts longer;

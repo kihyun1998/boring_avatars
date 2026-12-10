@@ -10,7 +10,7 @@ Anything outside them throws `UnsupportedSceneError`.
 
 ## Why it is cross-cutting
 The scene seam keeps **one** copy of the geometry so that the SVG emitter and
-the rasterizer cannot derive it independently (`CLAUDE.md`, "Three layers,
+the rasterizer cannot derive it independently (`AGENTS.md`, "Three layers,
 declared seams"). The cost of that seam is a vocabulary shared by two sides
 that never call each other:
 

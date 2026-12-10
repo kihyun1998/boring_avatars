@@ -1,7 +1,7 @@
 # libm transcendentals
 
 ## The fact
-`CLAUDE.md` invariant 4 promises the same bytes on every platform. The
+`AGENTS.md` invariant 4 promises the same bytes on every platform. The
 rasterizer, however, calls `dart:math`'s `cos`, `sin`, `atan2`, `acos` and
 `pow` with non-integer arguments, and IEEE-754 does not require those to be
 correctly rounded (only `sqrt` and `+ − × ÷` are). On the VM they go to the

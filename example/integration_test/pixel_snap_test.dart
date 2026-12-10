@@ -2,7 +2,7 @@
 //
 // **Why this exists beside `test/widget_test.dart`.** Every measurement behind
 // #110 went through `flutter test`'s Skia, and the fix's whole justification is
-// that the placement must not depend on which backend draws it (`CLAUDE.md`,
+// that the placement must not depend on which backend draws it (`AGENTS.md`,
 // invariant 4). A claim about backend independence checked on one backend is an
 // argument, not a measurement. This runs the same assertion on whatever engine
 // the device actually has — Impeller or Angle on Windows, CanvasKit in a real

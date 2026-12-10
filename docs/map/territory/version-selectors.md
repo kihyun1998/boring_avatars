@@ -11,7 +11,7 @@ release per distinct **output** state; a shipped value is frozen.
 
 ## Governing decisions
 No ADR. Four maintainer rulings, plus a derived extension of the fourth. The
-release → selector → covered-versions table itself lives in `CLAUDE.md`
+release → selector → covered-versions table itself lives in `AGENTS.md`
 principle 3 and is copied elsewhere — see
 [selector-coverage-copies](../invariant/selector-coverage-copies.md).
 

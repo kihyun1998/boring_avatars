@@ -7,12 +7,12 @@ children, and (for `<title>` only) text. Every variant builder produces one;
 two readers consume it — [svg-emission](svg-emission.md), which serialises it
 to upstream's bytes, and [scene-reading](scene-reading.md), which turns it into
 pixels. The seam exists so geometry lives in **one** place: two emitters
-deriving it independently is the divergence seed `CLAUDE.md` names. Internal —
+deriving it independently is the divergence seed `AGENTS.md` names. Internal —
 deliberately not exported ([public-svg-surface](public-svg-surface.md)).
 
 ## Governing decisions
 **None.** No ADR or maintainer ruling decides the model's shape; it is fixed by
-`CLAUDE.md`'s three-layer identity ("the `scene` seam exists so the SVG emitter
+`AGENTS.md`'s three-layer identity ("the `scene` seam exists so the SVG emitter
 and the rasterizer share one copy of the geometry") and by measurement of
 upstream's output. [ADR-0001](../../adr/0001-what-a-colour-declaration-means.md)
 sits adjacent and does not govern: it decides what a colour value in the scene

@@ -11,7 +11,7 @@ Query it; do not quote this line.
 
 ## Governing decisions
 **None.** No ADR. Governed by maintainer rulings recorded as events below
-(2026-07-29 ×2, 2026-08-11, 2026-08-13) and by `CLAUDE.md` principle 3, which
+(2026-07-29 ×2, 2026-08-11, 2026-08-13) and by `AGENTS.md` principle 3, which
 is the single home of the release → selector → covered-versions table. Adjacent
 ADRs that govern *what ships* but not the release process:
 [ADR-0001](../../adr/0001-what-a-colour-declaration-means.md),
@@ -34,14 +34,14 @@ that a name that buys no different output does not earn a release; five
 releases' worth of README, CHANGELOG, fixtures and publish ceremony went with
 them. `1.11.0` is excluded outright (see [version-selectors](version-selectors.md)).
 
-**What each release had to do** (the mapping itself is in `CLAUDE.md` only):
+**What each release had to do** (the mapping itself is in `AGENTS.md` only):
 
 | Release | The work that earns it |
 |---|---|
 | `0.1.0` | everything: harness, primitives, scene, all six variants, the public SVG surface, the rasteriser's arbitrary scale (#58), the `BoringAvatar` widget (#80), the banded rasteriser that keeps it off the frame on both platforms (#80), the example (#78), and the colour vocabulary (#71 → #62 → #63 → #64, plus #95 — maintainer ruling 2026-08-11, same criterion as 2026-08-10: publishing first would put a release that refuses valid colours in people's hands). Rulings: [colour-declarations](colour-declarations.md) (colour into `0.1.0`, 2026-08-10), [widget-lifecycle](widget-lifecycle.md) and [banded-rasterisation](banded-rasterisation.md) (SVG-only reversed 2026-08-09; the widget's execution model; the web half; the asynchronous half shipping unproven) |
 | `0.2.0` | the `<title>` gate (hidden-state #16) — one change |
 | `0.3.0` | `pixel`'s second colour-index path — one change, the only one in scope where the drawing moves — **plus the full Chrome pixel sweep (#50), run inside this release** |
-| `0.3.1` | #110 — the widget's buffer landing whole on the device pixel grid. The first release that adds no selector and moves no byte; `CLAUDE.md`'s table is untouched. A patch earns a row because the release exists, not because it is a state ([pixel-placement](pixel-placement.md)) |
+| `0.3.1` | #110 — the widget's buffer landing whole on the device pixel grid. The first release that adds no selector and moves no byte; `AGENTS.md`'s table is untouched. A patch earns a row because the release exists, not because it is a state ([pixel-placement](pixel-placement.md)) |
 
 `0.3.2` (#117 — stops claiming an unfiltered draw where one buffer pixel
 cannot cover one device pixel; ADR-0002 R5 and R6) and `0.3.3` (documentation only — README split into
@@ -143,7 +143,7 @@ A root `.pubignore` **disables git-based file listing entirely**, so everything
 `.dill` under `build/` that "0 warnings" shipped — lessons.md #1). Excluded at
 HEAD: the `.gitignore` mirror, `docs/`, `.github/`, `tool/`, **all of `test/`**
 (fixtures hundreds of KB per state, goldens; a suite shipped without its data
-cannot pass), `example/integration_test/`, `example/spike/`, `CLAUDE.md`.
+cannot pass), `example/integration_test/`, `example/spike/`, `CLAUDE.md`, `AGENTS.md`.
 `example/` itself **is** published (pana scores it). Dot-directories are skipped
 by pub on its own (measured #42: a planted `.claude/worktrees/probe/junk.txt`
 did not ship, a control file did); the dot entries stay so `.pubignore ⊇
@@ -157,7 +157,7 @@ list.** The archive cannot be un-published.
   Release).
 - **The score**: `curl -s https://pub.dev/api/packages/boring_avatars/score`
   (`0/0` with only `is:recent` means "not yet scored", not "scored zero").
-- Milestones mirror `CLAUDE.md`'s table: [milestones-sync](milestones-sync.md).
+- Milestones mirror `AGENTS.md`'s table: [milestones-sync](milestones-sync.md).
 
 ### Dependency watch — Dependabot (#120)
 `.github/dependabot.yml` watches **pub only**, monthly, labelled
@@ -176,7 +176,7 @@ list.** The archive cannot be un-published.
   [upstream-watch](upstream-watch.md) at `src/lib/` blob SHA, finer than
   releases.
 - **GitHub Actions: not watched.** The single workflow is a watcher, not a
-  gate; the repository has no CI by convention (`CLAUDE.md`).
+  gate; the repository has no CI by convention (`AGENTS.md`).
 - Validated against SchemaStore `dependabot-2.0.json` with ajv, with a broken
   control rejected. A configuration error Dependabot itself finds is only
   visible on its first run (repository Insights → Dependency graph →
@@ -232,7 +232,7 @@ consumers. Not a standing answer — re-derive.
 - [frozen-selector-output](../invariant/frozen-selector-output.md) — the reason
   releases are additive and the downstream loop is structurally empty.
 - [selector-coverage-copies](../invariant/selector-coverage-copies.md) — the
-  README table, the doc-comments and `CLAUDE.md`'s table are copies a release
+  README table, the doc-comments and `AGENTS.md`'s table are copies a release
   must move together; only the README half is gated.
 - [sunset-url-character-list](../invariant/sunset-url-character-list.md) — README and `docs/fidelity.md` restate the list (without `%`).
 
@@ -241,7 +241,7 @@ consumers. Not a standing answer — re-derive.
   row, a README row naming every version, a CHANGELOG entry and a doc-comment.
 - [readme-gallery](readme-gallery.md) — the README's images are served from
   `main` on GitHub, not from the archive (see Known holes).
-- [milestones-sync](milestones-sync.md) — reads `CLAUDE.md`'s table; a release
+- [milestones-sync](milestones-sync.md) — reads `AGENTS.md`'s table; a release
   row change owes a sync.
 - [gates](gates.md) — `pub publish --dry-run` is the last gate; the CRLF
   restore exists because of it.

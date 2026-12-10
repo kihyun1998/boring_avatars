@@ -6,7 +6,7 @@ number) and the five functions every variant derives its values from —
 `getDigit`, `getBoolean`, `getUnit`, `getRandomColor`, `getContrast`. Every
 avatar in the package starts at `jsHashCode`, so a value wrong here is wrong in
 every variant and every selector at once, and — once shipped — irreversibly.
-The most sacred part of Layer 1 (`CLAUDE.md`, "Layer 1 is frozen on publish").
+The most sacred part of Layer 1 (`AGENTS.md`, "Layer 1 is frozen on publish").
 
 ## Governing decisions
 Two maintainer rulings bound this territory; neither is an ADR.

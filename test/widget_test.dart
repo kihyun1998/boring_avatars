@@ -816,7 +816,7 @@ void _pixelSnap() {
     // deleting the origin correction and by computing it against the layer
     // offset. That makes a rendered pixel unable to price the snap.
     //
-    // The snap is kept anyway, and the reason is `CLAUDE.md` invariant 4: the
+    // The snap is kept anyway, and the reason is `AGENTS.md` invariant 4: the
     // output must not depend on Skia-versus-Impeller. Leaning on a backend's
     // rounding is that dependence; doing the rounding here is what makes the
     // placement this package's own. A claim no test can kill is not a claim, so
@@ -1044,7 +1044,7 @@ Widget _underOpacity(Widget child) => Opacity(opacity: 0.5, child: child);
 ///
 /// **The invariant behind the unfiltered hand-off.** This package rasterises at
 /// `(size × dpr).round()` physical pixels and draws with no filter at all,
-/// because any sampling would be the backend's and `CLAUDE.md`'s invariant 4
+/// because any sampling would be the backend's and `AGENTS.md`'s invariant 4
 /// refuses it. That is only *true* while the buffer and the rectangle it lands
 /// in are the same number of device pixels, in the same axes — one buffer pixel
 /// per device pixel. [snappedAvatarRect] buys the origin and the extent

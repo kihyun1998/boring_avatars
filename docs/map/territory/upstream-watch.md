@@ -11,7 +11,7 @@ It is the repo's only workflow, and a **watcher, not a gate**.
 
 ## Governing decisions
 **None.** No ADR. It is a deliberate exception to the house "no CI"
-convention (`CLAUDE.md`, Environment), justified below; see [gates](gates.md).
+convention (`AGENTS.md`, Environment), justified below; see [gates](gates.md).
 
 ## Design model
 - **Why blob SHAs, not releases** — measured over upstream's 28 tags (#51; the

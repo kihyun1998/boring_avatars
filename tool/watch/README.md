@@ -119,6 +119,6 @@ silence — which is why they are written down rather than guarded:
   compare, and reporting the baseline as nine added files would announce that
   upstream rewrote everything on a day it did nothing.
 - **It does not decide anything.** A `src/lib` change is not automatically a new
-  release — `CLAUDE.md` principle 3 makes the unit the *output state*, which is
+  release — `AGENTS.md` principle 3 makes the unit the *output state*, which is
   measured with `tool/versions`, not inferred from a diff. The issue says what
   moved and asks a human.

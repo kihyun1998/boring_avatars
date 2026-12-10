@@ -1,5 +1,5 @@
 # The upstream watcher — the one GitHub Actions workflow this repo has, and a
-# deliberate exception to the house "no CI" convention (CLAUDE.md, and
+# deliberate exception to the house "no CI" convention (AGENTS.md, and
 # docs/map/territory/gates.md).
 #
 # **It is a watcher, not a gate.** It runs on a schedule and by hand, never on

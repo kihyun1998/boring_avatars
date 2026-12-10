@@ -12,7 +12,7 @@ branches of the arc code unreachable from real input.
 ## Governing decisions
 
 **None.** No ADR or ledger ruling is about `ring`. The adjacent sacred-surface
-rule in `CLAUDE.md` makes the file frozen, but it decides nothing specific to
+rule in `AGENTS.md` makes the file frozen, but it decides nothing specific to
 `ring`.
 
 ## Design model

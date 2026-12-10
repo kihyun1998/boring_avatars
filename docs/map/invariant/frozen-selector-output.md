@@ -13,7 +13,7 @@ goldens under `test/goldens/` must not move.
 
 Shipped selectors are a query, not a list kept here:
 `curl -s https://pub.dev/api/packages/boring_avatars` names the published
-versions, and `CLAUDE.md` principle 3 maps each release to its selector.
+versions, and `AGENTS.md` principle 3 maps each release to its selector.
 
 ## Why it is cross-cutting
 The bytes for one selector come from several places that do not call each other
@@ -34,7 +34,7 @@ can be fixed later at no cost. A layer-1 edit draws a *different avatar*, and
 once it is published it cannot be corrected without changing the profile
 picture of every user of every app that depends on the package. **The test is
 reversibility, not difficulty**: a three-line `getUnit` is sacred and a
-thousand-line rasterizer is not (`CLAUDE.md`, "Layer 1 is frozen on publish").
+thousand-line rasterizer is not (`AGENTS.md`, "Layer 1 is frozen on publish").
 
 ## Territories it holds in
 - [js-semantics](../territory/js-semantics.md) — `jsMod`, `jsNum`, `toSigned32`, `jsSubstr`
@@ -74,7 +74,7 @@ golden that moves. Nothing else shows it, because a browser renders either
 version of the bytes as a perfectly good avatar.
 
 ## Discovery history
-- The rule is the package's identity from #1: `CLAUDE.md` principle 3 and
+- The rule is the package's identity from #1: `AGENTS.md` principle 3 and
   "Layer 1 is frozen on publish".
 - The completeness pass becomes unconditional for `lib/src/js/**`,
   `lib/src/variants/**`, and any change to a published selector's layer-1

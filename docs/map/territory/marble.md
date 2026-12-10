@@ -60,7 +60,7 @@ ledger.
 
 Adjacent, not governing: [ADR-0001](../../adr/0001-what-a-colour-declaration-means.md)
 decides what an absent `fill` paints. It does not decide what `marble` writes.
-`CLAUDE.md`'s "Layer 1 is frozen on publish" makes this file sacred, but it is
+`AGENTS.md`'s "Layer 1 is frozen on publish" makes this file sacred, but it is
 an identity statement, not a decision about `marble`.
 
 ## Design model

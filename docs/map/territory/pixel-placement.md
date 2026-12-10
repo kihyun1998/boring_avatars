@@ -54,8 +54,8 @@ measurement, and the #117 spike. What the buffer *contains* is
     `RepaintBoundary` (no effect measured; adds a layer, can *create* R4);
     baking the fraction into the buffer (a frame late; only fixes the
     stationary case); drawing vectors via `Canvas` (identity change, refused
-    by `CLAUDE.md`).
-- `CLAUDE.md` invariant 4 (determinism across backends) is the reason the
+    by `AGENTS.md`).
+- `AGENTS.md` invariant 4 (determinism across backends) is the reason the
   snap is done here rather than left to the backend's rounding.
 
 ## Design model
